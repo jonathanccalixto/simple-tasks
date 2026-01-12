@@ -1,0 +1,7 @@
+{
+  "name": "simple-tasks",
+  "packageManager": "yarn@4.12.0",
+  "dependencies": {
+    "flowbite": "^4.0.1"
+  }
+}
