@@ -1,0 +1,2 @@
+<%= turbo_stream.replace "task_card_#{@task.id}", partial: "tasks/card", locals: { task: @task } %>
+<%= turbo_stream.replace "task_modal_content_#{@task.id}", partial: "tasks/task_modal_content", locals: { task: @task } %>

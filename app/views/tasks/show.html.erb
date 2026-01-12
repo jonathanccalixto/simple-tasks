@@ -1,0 +1,8 @@
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <div class="mb-6">
+    <%= link_to "← Voltar para Tasks", tasks_path,
+        class: "text-blue-600 hover:text-blue-800 font-medium" %>
+  </div>
+
+  <%= render TaskCard::TaskCardComponent.new(task: @task) %>
+</div>

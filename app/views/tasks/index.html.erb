@@ -1,0 +1,72 @@
+<div class="max-w-6xl mx-auto px-4 py-8">
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">Minhas Tasks</h1>
+      <p class="mt-1 text-sm text-gray-500">Gerencie suas tarefas e sincronize com usuários externos</p>
+    </div>
+    <button type="button" onclick="openModal('new_task_modal')" class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 focus:outline-none inline-flex items-center">
+      <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+      </svg>
+      Nova Task
+    </button>
+  </div>
+
+  <!-- Tasks List -->
+  <div id="tasks_list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <% if @tasks.any? %>
+      <% @tasks.each do |task| %>
+        <%= render partial: "tasks/task_item", locals: { task: task } %>
+      <% end %>
+    <% else %>
+      <div class="col-span-full text-center py-12">
+        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900">Nenhuma task ainda</h3>
+        <p class="mt-1 text-sm text-gray-500">Comece criando sua primeira task.</p>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<%= render Modal::ModalComponent.new(id: "new_task_modal", title: "Nova Task", size: "md") do %>
+  <div id="new_task_form_wrapper">
+    <%= form_with model: @task, id: "new_task_form", class: "space-y-6", data: { turbo: true } do |form| %>
+    <% if @task.errors.any? %>
+      <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50" role="alert">
+        <h3 class="font-medium mb-2"><%= pluralize(@task.errors.count, "erro") %> impediu que a task fosse salva:</h3>
+        <ul class="list-disc list-inside">
+          <% @task.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div>
+      <%= form.label :title, "Título", class: "block mb-2 text-sm font-medium text-gray-900" %>
+      <%= form.text_field :title,
+          class: "bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5",
+          placeholder: "Digite o título da task",
+          required: true,
+          autofocus: true %>
+    </div>
+
+    <div class="flex items-center">
+      <%= form.check_box :completed,
+          class: "w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2" %>
+      <%= form.label :completed, "Marcar como concluída", class: "ml-2 text-sm font-medium text-gray-900" %>
+    </div>
+
+    <div class="flex items-center space-x-3 border-t pt-4">
+      <%= form.submit "Criar Task",
+          class: "text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center" %>
+      <button type="button" onclick="closeModal('new_task_modal')" class="text-gray-500 bg-white hover:bg-gray-100 focus:ring-4 focus:outline-none focus:ring-blue-300 rounded-lg border border-gray-200 text-sm font-medium px-5 py-2.5 hover:text-gray-900">
+        Cancelar
+      </button>
+    </div>
+    <% end %>
+  </div>
+<% end %>

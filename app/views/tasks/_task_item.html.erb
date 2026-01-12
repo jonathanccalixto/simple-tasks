@@ -1,0 +1,5 @@
+<%= render partial: "tasks/card", locals: { task: task } %>
+
+<%= render Modal::ModalComponent.new(id: "task_detail_modal_#{task.id}", title: "Detalhes da Task", size: "lg") do %>
+  <%= render partial: "tasks/task_modal_content", locals: { task: task } %>
+<% end %>

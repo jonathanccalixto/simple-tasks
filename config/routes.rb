@@ -10,5 +10,12 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "tasks#index"
+
+  resources :tasks, only: [ :index, :show, :new, :create ] do
+    member do
+      post :sync_user
+      patch :toggle_completed
+    end
+  end
 end
